@@ -1,0 +1,6 @@
+&input
+  fildyn = 'Au_chain_10.dyn'
+  asr = 'crystal'
+  filout = 'dynmat.out'
+  fileig = 'dynmat.eig'
+/

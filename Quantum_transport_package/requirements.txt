@@ -1,0 +1,39 @@
+# =============================================================================
+# Python dependencies for the NEGF + plasmon scripts accompanying
+# "Sub-Poissonian single-photon emission driven by resonant inelastic
+#  electron tunneling in one-dimensional gold atomic chains"
+#
+# Tested with Python 3.10 on Linux (Ubuntu 22.04). The version pins below
+# are lower bounds; newer minor versions are expected to work.
+#
+# Install:
+#     pip install -r requirements.txt
+#
+# CUDA: the MIM-level scripts (Fano_factor_MIM.py, Intrinsic_efficiency_MIM.py,
+# emission_spectrum_MIM.py) auto-detect a GPU via torch.cuda.is_available().
+# Install a CUDA-enabled PyTorch build matching your driver from
+# https://pytorch.org/get-started/locally/  if you want GPU acceleration;
+# otherwise the default CPU wheel pulled in by the line below is sufficient
+# (slower, but functionally identical).
+# =============================================================================
+
+# ---- Core numerics ----
+numpy>=1.22,<3.0
+scipy>=1.9
+pandas>=1.5
+
+# ---- Bias-scan parallelism (Coherent_transport.py) ----
+joblib>=1.2
+
+# ---- Tight-binding lead self-energies (all scripts) ----
+# Kwant ships its own C extensions; on Linux it is most reliably installed
+# from conda-forge:
+#     conda install -c conda-forge kwant
+# If installing via pip, system BLAS/LAPACK and a recent compiler toolchain
+# are required.
+kwant>=1.4
+
+# ---- GPU NEGF backend (MIM-level scripts) ----
+# CPU-only fallback wheel; replace with the appropriate CUDA build
+# (cu118, cu121, ...) for GPU runs.
+torch>=1.13

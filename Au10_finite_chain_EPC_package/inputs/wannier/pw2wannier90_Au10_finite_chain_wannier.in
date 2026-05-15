@@ -1,0 +1,8 @@
+&inputpp
+   outdir   = './tmp/'
+   prefix   = 'Au_chain_10'
+   seedname = 'Au10_finite_chain_wannier'
+   write_mmn = .true.
+   write_amn = .true.
+   write_unk = .false.
+/

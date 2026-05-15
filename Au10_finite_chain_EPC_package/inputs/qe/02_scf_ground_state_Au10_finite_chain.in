@@ -1,0 +1,59 @@
+&CONTROL
+    calculation   = 'scf'
+    restart_mode  = 'from_scratch'
+    prefix        = 'Au_chain_10'
+    outdir        = './tmp/'
+    pseudo_dir    = './pseudo/'
+    tprnfor       = .true.
+    tstress       = .false.
+    disk_io       = 'low'
+/
+
+&SYSTEM
+    ibrav       = 0,
+    nat         = 10,
+    ntyp        = 1,
+    ecutwfc     = 70.0,
+    ecutrho     = 280.0,
+    occupations = 'smearing',
+    smearing    = 'marzari-vanderbilt',
+    degauss     = 0.015,
+    input_dft   = 'pbe',
+    noncolin    = .true.,
+    lspinorb    = .true.,
+    nosym       = .true.,
+    noinv       = .true.,
+    assume_isolated = 'mt'
+/
+
+&ELECTRONS
+    conv_thr         = 1.0d-10,
+    electron_maxstep = 200,
+    mixing_beta      = 0.20,
+    mixing_ndim      = 4,
+    diagonalization  = 'david',
+    diago_david_ndim = 2,
+/
+
+ATOMIC_SPECIES
+Au  196.96657  Au.upf
+
+K_POINTS automatic
+1 1 1 0 0 0
+
+CELL_PARAMETERS (angstrom)
+ 14.000000   0.000000   0.000000
+  0.000000  14.000000   0.000000
+  0.000000   0.000000  42.000000
+
+ATOMIC_POSITIONS (angstrom)
+Au      6.9999947866      7.0000007902      9.2407928126
+Au      6.9999951650      6.9999977957     11.7929842209
+Au      6.9999986824      7.0000001554     14.4309037674
+Au      7.0000011286      7.0000006512     17.0562386250
+Au      7.0000018336      6.9999993806     19.6770021946
+Au      7.0000044291      6.9999986717     22.3230123873
+Au      6.9999990186      7.0000019953     24.9437676603
+Au      7.0000043235      7.0000024381     27.5690928066
+Au      7.0000007161      7.0000050215     30.2070069693
+Au      6.9999999165      6.9999931004     32.7591985559

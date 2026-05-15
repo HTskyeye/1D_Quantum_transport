@@ -1,0 +1,14 @@
+&inputph
+  tr2_ph        = 1.0d-12,
+  prefix        = 'Au_chain_10',
+  outdir        = './tmp/',
+  fildyn        = 'Au_chain_10.dyn',
+  fildvscf      = 'dvscf',
+  alpha_mix(1)  = 0.08,
+  nmix_ph       = 6,
+  epsil         = .false.,
+  ldisp         = .false.,
+  trans         = .true.,
+  search_sym    = .false.
+/
+0.0 0.0 0.0

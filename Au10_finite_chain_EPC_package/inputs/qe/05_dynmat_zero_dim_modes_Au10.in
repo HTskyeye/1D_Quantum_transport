@@ -1,0 +1,8 @@
+&INPUT
+  fildyn = 'Au_chain_10.dyn',
+  asr    = 'zero-dim',
+  filout = 'Au_chain_10.dynmat.out',
+  fileig = 'Au_chain_10.eigvecs',
+  filmol = 'Au_chain_10.mold',
+  filxsf = 'Au_chain_10.axsf'
+/

@@ -1,0 +1,13 @@
+original_uploaded_name,new_package_path,purpose
+Au10_relax(1).in,inputs/qe/01_relax_geometry_Au10_finite_chain.in,QE pw.x geometry relaxation for finite Au10 chain
+Au10_scf(1).in,inputs/qe/02_scf_ground_state_Au10_finite_chain.in,QE pw.x SCF ground-state calculation after relaxation
+Au10_nscf(1).in,inputs/qe/03_nscf_wannier_wavefunctions_Au10.in,QE pw.x NSCF calculation with 800 bands for Wannier projection
+Au10_ph(1).in,inputs/qe/04_phonon_gamma_dvscf_Au10.in,QE ph.x Gamma-point phonon and dvscf generation
+Au10_dynmat.in,inputs/qe/05_dynmat_zero_dim_modes_Au10.in,QE dynmat.x finite/zero-dimensional ASR post-processing
+dynmat.in,inputs/qe/06_dynmat_crystal_asr_modes_Au10.in,Alternative dynmat.x input using crystal ASR and dynmat.eig output
+Au_chain_10.win,inputs/wannier/Au10_finite_chain_wannier.win,Wannier90 projection/disentanglement input; renamed seed for readability
+pw2wan(2).in,inputs/wannier/pw2wannier90_Au10_finite_chain_wannier.in,QE pw2wannier90.x interface input; seed updated to match new Wannier name
+extract_dvscf.py,scripts/01_extract_dvscf_grid.py,Extract raw QE dvscf binary into a compressed NumPy grid
+calc_M.py,scripts/02_compute_deformation_potential_wannier.py,Compute Cartesian deformation-potential matrices in Wannier basis
+extract_eig.py,scripts/03_extract_phonon_modes.py,Extract phonon frequencies and eigenvectors from dynmat.eig
+calc_final.py,scripts/04_compute_epc_matrix_wannier_ev.py,Compute final electron-phonon coupling matrices in eV
